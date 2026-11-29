@@ -12,8 +12,11 @@ public class CPURacer : MonoBehaviour
     public int currentTargetIndex = 0;
     public GameObject[] checkpoints;
 
+    float randomUseOfItems;
+
     void Start()
     {
+        randomUseOfItems = Random.Range(0f, 25f);
         enemies = GameObject.FindGameObjectsWithTag("Enemy");
          
         navMeshAgent = GetComponent<NavMeshAgent>();
@@ -22,21 +25,30 @@ public class CPURacer : MonoBehaviour
     void Update()
     {
         navMeshAgent.SetDestination(checkpoints[currentTargetIndex].transform.position);
-
+        if(test != null)
+        {
+            Debug.Log("has an item");
+            randomUseOfItems -= 1f * Time.deltaTime;
+            if(randomUseOfItems <= 0f)
+            {
+                Debug.Log("used Item");
+                test.MyIntract();
+                test = null;
+                randomUseOfItems = Random.Range(0f, 25f);
+            }
+            
+        }
         /*
         if(target != null)
         {
             navMeshAgent.SetDestination(target.transform.position);
         }*/
-        if(Vector3.Distance(this.transform.position, enemies[0].transform.position) <= 1)
-        {
+        //if(Vector3.Distance(this.transform.position, enemies[0].transform.position) <= 1)
+        //{
+        //    SetSpeed(15);
+        //}
 
-        }
-
-        if(currentTargetIndex >= 3)
-        {
-            currentTargetIndex = 0;
-        }
+        
     }
 
     private void OnTriggerEnter(Collider other)
@@ -45,6 +57,10 @@ public class CPURacer : MonoBehaviour
         {
             Debug.Log("it works");
             currentTargetIndex += 1;
+            if (currentTargetIndex > 3)
+            {
+                currentTargetIndex = 0;
+            }
         }
 
         if (other.transform == ServiceHub.Instance.CarProgress.checkpoints[ServiceHub.Instance.CarProgress.currentCheckpointIndex])

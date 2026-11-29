@@ -69,12 +69,21 @@ public class CarProgress : MonoBehaviour
             racer.transform.position = checkpoints[currentCheckpointIndex].transform.position;
             player.enabled = true;
         }
+        else if (racer.gameObject.CompareTag("Enemy"))
+        {
+            //CPURacer CPURacer = racer.gameObject.GetComponent<CPURacer>();
+            //CharacterController player = racer.GetComponent<CharacterController>();
+            //player.enabled = false;
+            racer.transform.position = checkpoints[currentCheckpointIndex].transform.position;
+            //player.enabled = true;
+        }
         else if (checkPosition != closestDistance)
         {
             Debug.Log("made it through");
             racer.transform.position = checkpoints[currentCheckpointIndex].transform.position;
         }
         //}
+        
         
     }
 }

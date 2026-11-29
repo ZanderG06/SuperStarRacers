@@ -60,6 +60,7 @@ public class PickupRotator : MonoBehaviour, IMyIntract
         RandomItemNum = 1;
         if(objectGame == gameObject.CompareTag("Enemy"))
         {
+            
             switch (RandomItemNum)
             {
                 case 1: 
@@ -72,8 +73,8 @@ public class PickupRotator : MonoBehaviour, IMyIntract
                 case 3:
                     Racers.SetSpeed(5);
                     break;
-                case 4: 
-                    
+                case 4:
+                    ServiceHub.Instance.CarProgress.CheckPositon(objectGame);
                     break;
                 default:
                    
