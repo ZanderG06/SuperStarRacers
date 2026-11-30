@@ -7,6 +7,7 @@ public class UIManager : MonoBehaviour
     public GameObject characterSelect;
     public GameObject trackSelect;
     public GameObject credits;
+    public GameObject controls;
 
     public void ChangeUI(int uiIndex)
     {
@@ -22,8 +23,11 @@ public class UIManager : MonoBehaviour
             case 2:
                 trackSelect.SetActive(true);
                 break;
-            default:
+            case 3:
                 credits.SetActive(true);
+                break;
+            default:
+                controls.SetActive(true);
                 break;
         }
     }
@@ -44,5 +48,6 @@ public class UIManager : MonoBehaviour
         characterSelect.SetActive(false);
         trackSelect.SetActive(false);
         credits.SetActive(false);
+        controls.SetActive(false);
     }
 }
