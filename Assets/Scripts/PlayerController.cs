@@ -150,8 +150,17 @@ public class PlayerController : MonoBehaviour
             //currentRotation = transform.localEulerAngles.y;
             if (!isDrifting)
             {
+                if (maxRotation > 180)
+                {
+                    maxRotation -= 360;
+                }
+                if (minRotation < -180)
+                {
+                    minRotation += 360;
+                }
                 maxRotation = currentRotation + 120;
                 minRotation = currentRotation - 120;
+                
             }
         }
 
