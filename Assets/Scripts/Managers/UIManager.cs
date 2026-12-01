@@ -69,4 +69,9 @@ public class UIManager : MonoBehaviour
         credits.SetActive(false);
         controls.SetActive(false);
     }
+
+    public void OnRestart()
+    {
+        SceneManager.LoadScene(1);
+    }
 }
