@@ -8,6 +8,20 @@ public class UIManager : MonoBehaviour
     public GameObject trackSelect;
     public GameObject credits;
     public GameObject controls;
+    public GameObject pauseMenu;
+
+    public bool canPause = true;
+
+    public void OnPause()
+    {
+        if (canPause)
+        {
+            if(Time.timeScale == 1f) Time.timeScale = 0f;
+            else Time.timeScale = 1f;
+            
+            pauseMenu.SetActive(!pauseMenu.activeSelf);
+        }
+    }
 
     public void ChangeUI(int uiIndex)
     {
@@ -35,6 +49,11 @@ public class UIManager : MonoBehaviour
     public void ChangeScene(int sceneIndex)
     {
         SceneManager.LoadScene(sceneIndex);
+    }
+
+    public void ChangeCharacter(int playerIndex)
+    {
+        PlayerController.playerIndex = playerIndex;
     }
 
     public void Quit()

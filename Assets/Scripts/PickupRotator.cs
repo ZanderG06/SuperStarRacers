@@ -1,7 +1,4 @@
-using Unity.VisualScripting;
-using UnityEditor;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PickupRotator : MonoBehaviour, IMyIntract
 {

@@ -4,6 +4,10 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
+    public static int playerIndex = 0;
+    public GameObject dave;
+    public GameObject johnRacer;
+
     public int currentLap;
     public TMP_Text lapUI;
     bool isDrifting = false;
@@ -37,6 +41,9 @@ public class PlayerController : MonoBehaviour
         //finds the characterController
         player = gameObject.GetComponent<CharacterController>();
         currentLap = 1;
+
+        dave.SetActive(playerIndex == 0);
+        johnRacer.SetActive(playerIndex == 1);
     }
 
     void Update()
@@ -264,5 +271,13 @@ public class PlayerController : MonoBehaviour
             test.MyIntract();
         }
         
+    }
+
+    public void OnPause(InputAction.CallbackContext context)
+    {
+        if (context.started)
+        {
+            ServiceHub.Instance.UIManager.OnPause();
+        }
     }
 }
