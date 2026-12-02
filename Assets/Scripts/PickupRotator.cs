@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class PickupRotator : MonoBehaviour, IMyIntract
 {
+
     public PlayerController player;
     public CPURacer Racers;
 
@@ -10,6 +11,12 @@ public class PickupRotator : MonoBehaviour, IMyIntract
     public GameObject objectGame;
 
     public GameObject blindObject;
+
+    public float timer = 1f;
+
+    public bool isStarted = false;
+
+    private string item;
 
     float distanceBehind = 2f;
     // speed boost, banaa/stop movement, switch position, blind player and slow oppents
@@ -21,7 +28,20 @@ public class PickupRotator : MonoBehaviour, IMyIntract
     }
     void Update()
     {
+        
+        
         transform.Rotate(new Vector3(15, 30, 45) * Time.deltaTime);
+        if (isStarted)
+        {
+            timer -= 1f * Time.deltaTime;
+        }
+        else if (timer < 0f)
+        {
+            CheckItem();
+            objectGame = null;
+            gameObject.SetActive(true);
+            isStarted = false;
+        }
     }
 
     void OnTriggerEnter(Collider other)
@@ -54,7 +74,7 @@ public class PickupRotator : MonoBehaviour, IMyIntract
     public void MyIntract()
     {
         
-        RandomItemNum = Random.Range(1,5);
+        RandomItemNum = Random.Range(1,2);
         if(objectGame.CompareTag("Enemy"))
         {
             Debug.Log("enemy has hit the item");
@@ -87,6 +107,10 @@ public class PickupRotator : MonoBehaviour, IMyIntract
                 case 1:
                     player.maxSpeed += 10;
                     player.speed = player.maxSpeed;
+                    timer = 2;
+                    item = "speedBoost";
+                    isStarted = true;
+                    //SetTimerTime(2, "speedBoost");
                     break;
                 case 2: 
                     Vector3 spawnPosition = objectGame.transform.position - (objectGame.transform.forward * distanceBehind);
@@ -104,8 +128,22 @@ public class PickupRotator : MonoBehaviour, IMyIntract
             }
         }
 
-        objectGame = null;
-        gameObject.SetActive(true);
+        
 
+    }
+
+    void SetTimerTime(float time, string Item)
+    {
+        timer = time;
+        item = Item;
+        isStarted = true;
+    }
+    void CheckItem()
+    {
+        if(item == "speedBoost")
+        {
+            player.maxSpeed = 10;
+            Racers.SetSpeed(10);
+        }
     }
 }

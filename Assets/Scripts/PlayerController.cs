@@ -8,6 +8,8 @@ public class PlayerController : MonoBehaviour
     public GameObject dave;
     public GameObject johnRacer;
 
+    public float normalSpeed = 10f;
+
     public int currentLap;
     public TMP_Text lapUI;
     bool isDrifting = false;
