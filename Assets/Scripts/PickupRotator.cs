@@ -54,9 +54,10 @@ public class PickupRotator : MonoBehaviour, IMyIntract
     public void MyIntract()
     {
         
-        RandomItemNum = 1;
-        if(objectGame == gameObject.CompareTag("Enemy"))
+        RandomItemNum = Random.Range(1,5);
+        if(objectGame.CompareTag("Enemy"))
         {
+            Debug.Log("enemy has hit the item");
             
             switch (RandomItemNum)
             {
@@ -78,13 +79,14 @@ public class PickupRotator : MonoBehaviour, IMyIntract
                     break;
             }
         }
-        else if (objectGame == gameObject.CompareTag("Player"))
+        else if (objectGame.CompareTag("Player"))
         {
             
             switch (RandomItemNum)
             { 
                 case 1:
                     player.maxSpeed += 10;
+                    player.speed = player.maxSpeed;
                     break;
                 case 2: 
                     Vector3 spawnPosition = objectGame.transform.position - (objectGame.transform.forward * distanceBehind);
@@ -101,8 +103,9 @@ public class PickupRotator : MonoBehaviour, IMyIntract
                     break;
             }
         }
-       
 
+        objectGame = null;
+        gameObject.SetActive(true);
 
     }
 }
