@@ -31,7 +31,7 @@ public class PlayerController : MonoBehaviour
     public float fovChangeSpeed = 1.5f;
     Vector3 velocity;
 
-    bool[] checkpoints = new bool[4];
+    public bool[] checkpoints = new bool[4];
     public PickupRotator test;
 
     [SerializeField] private CharacterController player;

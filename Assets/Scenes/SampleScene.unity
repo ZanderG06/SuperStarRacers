@@ -189,6 +189,8 @@ MonoBehaviour:
   cube: {fileID: 2047348150}
   objectGame: {fileID: 0}
   blindObject: {fileID: 1295083282}
+  timer: 1
+  isStarted: 0
   RandomItemNum: 0
 --- !u!65 &19688988
 BoxCollider:
@@ -1603,6 +1605,8 @@ MonoBehaviour:
   cube: {fileID: 2047348150}
   objectGame: {fileID: 0}
   blindObject: {fileID: 1295083282}
+  timer: 1
+  isStarted: 0
   RandomItemNum: 0
 --- !u!65 &211850184
 BoxCollider:
@@ -6588,6 +6592,8 @@ MonoBehaviour:
   cube: {fileID: 2047348150}
   objectGame: {fileID: 0}
   blindObject: {fileID: 1295083282}
+  timer: 1
+  isStarted: 0
   RandomItemNum: 0
 --- !u!65 &838800708
 BoxCollider:
@@ -8292,6 +8298,135 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &1072852357
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1072852359}
+  - component: {fileID: 1072852358}
+  m_Layer: 0
+  m_Name: music
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!82 &1072852358
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1072852357}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 7.4
+  MaxDistance: 32.1
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!4 &1072852359
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1072852357}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 8.44, y: 0.47, z: -6.95}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1075237848
 GameObject:
   m_ObjectHideFlags: 0
@@ -8504,6 +8639,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   dave: {fileID: 1948426707}
   johnRacer: {fileID: 696083258}
+  normalSpeed: 10
   currentLap: 0
   lapUI: {fileID: 124464737}
   speed: 0
@@ -8518,6 +8654,7 @@ MonoBehaviour:
   minFOV: 60
   maxFOV: 90
   fovChangeSpeed: 2
+  checkpoints: 00000000
   test: {fileID: 0}
   player: {fileID: 0}
   playerMovement: {x: 0, y: 0, z: 0}
@@ -9742,6 +9879,8 @@ MonoBehaviour:
   cube: {fileID: 2047348150}
   objectGame: {fileID: 0}
   blindObject: {fileID: 1295083282}
+  timer: 1
+  isStarted: 0
   RandomItemNum: 0
 --- !u!65 &1214101699
 BoxCollider:
@@ -12103,6 +12242,8 @@ MonoBehaviour:
   cube: {fileID: 2047348150}
   objectGame: {fileID: 0}
   blindObject: {fileID: 1295083282}
+  timer: 1
+  isStarted: 0
   RandomItemNum: 0
 --- !u!65 &1481636046
 BoxCollider:
@@ -13437,6 +13578,8 @@ MonoBehaviour:
   cube: {fileID: 2047348150}
   objectGame: {fileID: 0}
   blindObject: {fileID: 1295083282}
+  timer: 1
+  isStarted: 0
   RandomItemNum: 0
 --- !u!65 &1572367876
 BoxCollider:
@@ -14664,6 +14807,8 @@ MonoBehaviour:
   cube: {fileID: 2047348150}
   objectGame: {fileID: 0}
   blindObject: {fileID: 1295083282}
+  timer: 1
+  isStarted: 0
   RandomItemNum: 0
 --- !u!65 &1749869103
 BoxCollider:
@@ -15078,6 +15223,8 @@ MonoBehaviour:
   cube: {fileID: 2047348150}
   objectGame: {fileID: 0}
   blindObject: {fileID: 1295083282}
+  timer: 1
+  isStarted: 0
   RandomItemNum: 0
 --- !u!65 &1815933514
 BoxCollider:
@@ -15713,6 +15860,8 @@ MonoBehaviour:
   cube: {fileID: 2047348150}
   objectGame: {fileID: 0}
   blindObject: {fileID: 1295083282}
+  timer: 1
+  isStarted: 0
   RandomItemNum: 0
 --- !u!65 &1856517072
 BoxCollider:
@@ -16374,6 +16523,8 @@ MonoBehaviour:
   cube: {fileID: 2047348150}
   objectGame: {fileID: 0}
   blindObject: {fileID: 1295083282}
+  timer: 1
+  isStarted: 0
   RandomItemNum: 0
 --- !u!65 &1914749719
 BoxCollider:
@@ -17506,6 +17657,8 @@ MonoBehaviour:
   cube: {fileID: 2047348150}
   objectGame: {fileID: 0}
   blindObject: {fileID: 1295083282}
+  timer: 1
+  isStarted: 0
   RandomItemNum: 0
 --- !u!65 &2048282660
 BoxCollider:
@@ -18010,6 +18163,8 @@ MonoBehaviour:
   cube: {fileID: 2047348150}
   objectGame: {fileID: 0}
   blindObject: {fileID: 1295083282}
+  timer: 1
+  isStarted: 0
   RandomItemNum: 0
 --- !u!65 &2113022784
 BoxCollider:
@@ -18523,3 +18678,4 @@ SceneRoots:
   - {fileID: 1713944928}
   - {fileID: 1411252898}
   - {fileID: 1485164111}
+  - {fileID: 1072852359}

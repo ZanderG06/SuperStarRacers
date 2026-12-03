@@ -24,6 +24,7 @@ public class CPURacer : MonoBehaviour
 
     void Update()
     {
+
         navMeshAgent.SetDestination(checkpoints[currentTargetIndex].transform.position);
         if(test != null)
         {

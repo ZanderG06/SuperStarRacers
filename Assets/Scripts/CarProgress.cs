@@ -64,9 +64,28 @@ public class CarProgress : MonoBehaviour
         //{
         if (racer.gameObject.CompareTag("Player"))
         {
+            
             CharacterController player = racer.GetComponent<CharacterController>();
+            PlayerController playercontroller = racer.GetComponent<PlayerController>();
+
+            if (playercontroller.checkpoints[1] == true)
+            {
+                playercontroller.checkpoints[0] = true;
+            }
+            else if (playercontroller.checkpoints[2] == true)
+            {
+                playercontroller.checkpoints[0] = true;
+                playercontroller.checkpoints[1] = true;
+            }
+            else if (playercontroller.checkpoints[3] == true)
+            {
+                playercontroller.checkpoints[0] = true;
+                playercontroller.checkpoints[1] = true;
+                playercontroller.checkpoints[2] = true;
+            }
             player.enabled = false;
             racer.transform.position = checkpoints[currentCheckpointIndex].transform.position;
+
             player.enabled = true;
         }
         else if (racer.gameObject.CompareTag("Enemy"))
