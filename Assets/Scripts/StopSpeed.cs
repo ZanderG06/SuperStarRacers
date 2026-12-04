@@ -39,7 +39,7 @@ public class StopSpeed : MonoBehaviour
         {
 
             started = false;
-            enmey.SetSpeed(10);
+            enmey.SetSpeed(9);
             time = 2f;
             Destroy(gameObject);
 

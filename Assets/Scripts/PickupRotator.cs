@@ -203,7 +203,7 @@ public class PickupRotator : MonoBehaviour, IMyIntract
         {
             Debug.Log("stop speed");
             if(player != null) player.maxSpeed = 10;
-            if(Racers != null) Racers.SetSpeed(10);
+            if(Racers != null) Racers.SetSpeed(9);
 
             Racers = null;
             player = null;
@@ -220,7 +220,7 @@ public class PickupRotator : MonoBehaviour, IMyIntract
                     if (instance[i] != Racers)
                     {
                         Debug.Log("stop blindness");
-                        instance[i].SetSpeed(10);
+                        instance[i].SetSpeed(9);
                     }
                 }
             }

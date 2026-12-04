@@ -30,6 +30,9 @@ public class PlayerController : MonoBehaviour
     public float maxFOV = 80f;
     public float fovChangeSpeed = 1.5f;
     Vector3 velocity;
+    private bool startTime = false;
+    private float time = 2f;
+    private float speedBoost = 15f;
 
     public bool[] checkpoints = new bool[4];
     public PickupRotator test;
@@ -50,6 +53,16 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (startTime)
+        {
+            time -= 1f * Time.deltaTime;
+        }
+        if (time < 0f)
+        {
+            startTime = false;
+            maxSpeed = 10f;
+            time = 2f;
+        }
         if (isMovingForward)
         {
             speed = Mathf.MoveTowards(speed, maxSpeed, acceleraction * Time.deltaTime);
@@ -220,6 +233,7 @@ public class PlayerController : MonoBehaviour
         }
         if (context.canceled)
         {
+            SpeedBoost();
             maxRotation = currentRotation + 190;
             minRotation = currentRotation - 190;
             isDrifting = false;
@@ -287,5 +301,11 @@ public class PlayerController : MonoBehaviour
         {
             ServiceHub.Instance.UIManager.OnPause();
         }
+    }
+    void SpeedBoost()
+    {
+        maxSpeed = speedBoost;
+        speed = maxSpeed;
+        startTime = true;
     }
 }

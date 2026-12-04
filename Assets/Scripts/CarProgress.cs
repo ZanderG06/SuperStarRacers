@@ -20,11 +20,11 @@ public class CarProgress : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if(currentCheckpointIndex > 8)
+        if (currentCheckpointIndex > 8)
         {
             currentCheckpointIndex = 0;
         }
-        
+
         racerDistances = new float[racers.Length];
         for (int i = 0; i < racers.Length; i++)
         {
@@ -34,16 +34,32 @@ public class CarProgress : MonoBehaviour
         Array.Sort(racerDistances);
 
         int closestRacerIndex = 0;
-        
 
 
-         closestDistance = racerDistances[0];
+
+        closestDistance = racerDistances[0];
 
         for (int i = 0; i < racerDistances.Length; i++)
         {
             if (racerDistances[i] == Vector3.Distance(checkpoints[currentCheckpointIndex].position, racers[3].position)) //3 is Player
             {
-                playerPosition = i +1; //+1 to account for array starting at 0
+                playerPosition = i + 1; //+1 to account for array starting at 0
+
+            }
+            //if(playerPosition -1 < i)
+            //{
+            //    CPURacer[] racers = FindObjectsByType<CPURacer>(FindObjectsSortMode.None);
+            //    racers[i].SetSpeed(20);
+            //}
+            if (playerPosition == 1 && racerDistances[i] != Vector3.Distance(checkpoints[currentCheckpointIndex].position, racers[3].position))
+            {
+                CPURacer[] racers = FindObjectsByType<CPURacer>(FindObjectsSortMode.None);
+                racers[i].SetSpeed(20);
+            }
+            else
+            {
+                CPURacer[] racers = FindObjectsByType<CPURacer>(FindObjectsSortMode.None);
+                racers[i].SetSpeed(9);
             }
 
             if (racerDistances[i] < closestDistance)
@@ -51,12 +67,17 @@ public class CarProgress : MonoBehaviour
                 closestDistance = racerDistances[i];
                 closestRacerIndex = i;
             }
+            positionText.text = ($"{playerPosition}/4");
         }
 
-        positionText.text = ($"{playerPosition}/4");
+        
+    }
+        
+
+        
        // playerInFirst = racers[closestRacerIndex].gameObject;
 
-    }
+    
     public void CheckPositon(GameObject racer)
     {
         float checkPosition = Vector3.Distance(checkpoints[currentCheckpointIndex].position, racer.transform.position);
