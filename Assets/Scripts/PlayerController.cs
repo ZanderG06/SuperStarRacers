@@ -270,7 +270,12 @@ public class PlayerController : MonoBehaviour
     {
         if (context.started)
         {
-            test.MyIntract();
+            if(test != null)
+            {
+                test.MyIntract();
+            }
+            
+            
         }
         
     }

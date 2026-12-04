@@ -21,6 +21,8 @@ public class PickupRotator : MonoBehaviour, IMyIntract
 
     private string item;
 
+    public AudioSource itemSound;
+
     float distanceBehind = 2f;
     private MeshRenderer mesh;
     private BoxCollider collider;
@@ -58,6 +60,7 @@ public class PickupRotator : MonoBehaviour, IMyIntract
 
     void OnTriggerEnter(Collider other)
     {
+        itemSound.Play();
         Racers = other.gameObject.GetComponent<CPURacer>();
         if (other.gameObject.CompareTag("Player"))
         {
@@ -89,7 +92,7 @@ public class PickupRotator : MonoBehaviour, IMyIntract
     public void MyIntract()
     {
         
-        RandomItemNum = Random.Range(3,4);
+        RandomItemNum = Random.Range(2,3);
         if(objectGame.CompareTag("Enemy"))
         {
             Debug.Log("enemy has hit the item");
