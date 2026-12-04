@@ -20,8 +20,8 @@ public class PlayerController : MonoBehaviour
     public float speed = 0f;
     public float rotationSpeed = 190f;
     public float gravity = -9.15f;
-    public float minRotation = -90f;
-    public float maxRotation = 90f;
+    public float minRotation = -190f;
+    public float maxRotation = 190f;
     public float currentRotation;
     public float acceleraction = 2f;
     public float deceleraction = 2f;
@@ -113,9 +113,10 @@ public class PlayerController : MonoBehaviour
         {
             if (currentRotation <= maxRotation)
             {
-                player.transform.Rotate(playerRotation.y * rotationSpeed * Time.deltaTime * Vector3.up);
+                
             }
         }
+        player.transform.Rotate(playerRotation.y * rotationSpeed * Time.deltaTime * Vector3.up);
 
         // Handles turning of the player
         //currentRotation <= maxRotation
@@ -138,7 +139,7 @@ public class PlayerController : MonoBehaviour
         //}
 
         // Updates the player to move forward based on where it's facing
-        
+
 
         // keeps player on the ground
         player.Move(velocity);
@@ -211,16 +212,16 @@ public class PlayerController : MonoBehaviour
         if (context.started)
         {
             Debug.Log(context);
-            maxRotation = 180;
-            minRotation = -180;
+            maxRotation = 190;
+            minRotation = -190;
             isDrifting = true;
             rotationSpeed /= 2f;
             Debug.Log("drifting");
         }
         if (context.canceled)
         {
-            maxRotation = currentRotation + 90;
-            minRotation = currentRotation - 90;
+            maxRotation = currentRotation + 190;
+            minRotation = currentRotation - 190;
             isDrifting = false;
             rotationSpeed *= 2f;
             Debug.Log("Stopped drifting");

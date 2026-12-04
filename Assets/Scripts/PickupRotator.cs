@@ -28,6 +28,7 @@ public class PickupRotator : MonoBehaviour, IMyIntract
     private BoxCollider collider;
     // speed boost, banaa/stop movement, switch position, blind player and slow oppents
     public int RandomItemNum;
+    float wait;
 
     void Start()
     {
@@ -55,6 +56,19 @@ public class PickupRotator : MonoBehaviour, IMyIntract
             
             CheckItem();
             
+        }
+
+        //Item color change
+        wait += Time.deltaTime;
+
+        if (wait >= 1f)
+        {
+            float r = Random.Range(0f, 10f);
+            float g = Random.Range(0f, 10f);
+            float b = Random.Range(0f, 10f);
+
+            GetComponent<Renderer>().material.color = new Color(r, g, b, 0);
+            wait = 0;
         }
     }
 
