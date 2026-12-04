@@ -73,4 +73,23 @@ public class CPURacer : MonoBehaviour
     {
         navMeshAgent.speed = speed;
     }
+    public void SetNewTarget(int target)
+    {
+        if(target == 1 || target == 1)
+        {
+            currentTargetIndex = 1;
+        }
+        if (target == 4)
+        {
+            currentTargetIndex = 2;
+        }
+        if (target == 6)
+        {
+            currentTargetIndex = 3;
+        }
+        if (target == 8)
+        {
+            currentTargetIndex = 0;
+        }
+    }
 }

@@ -8,13 +8,13 @@ public class StopSpeed : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void OnTriggerEnter(Collider other)
     {
-        MeshRenderer mesh = gameObject.GetComponent<MeshRenderer>();
+        
         BoxCollider collider = gameObject.GetComponent<BoxCollider>();
         if (other.gameObject.CompareTag("Enemy"))
         {
              enmey = other.GetComponent<CPURacer>();
             enmey.SetSpeed(0);
-            mesh.enabled = false;
+            
             collider.enabled = false;
             
             started = true;

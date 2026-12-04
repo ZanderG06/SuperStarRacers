@@ -92,7 +92,7 @@ public class PickupRotator : MonoBehaviour, IMyIntract
     public void MyIntract()
     {
         
-        RandomItemNum = Random.Range(2,3);
+        RandomItemNum = Random.Range(1,5);
         if(objectGame.CompareTag("Enemy"))
         {
             Debug.Log("enemy has hit the item");
@@ -102,7 +102,7 @@ public class PickupRotator : MonoBehaviour, IMyIntract
                 case 1: 
                     Racers.SetSpeed(20);
                     timer = 2;
-                    item = "speedBoost";
+                    item = "Speed Boost";
                     isStarted = true;
                     break;
                 case 2:
@@ -140,11 +140,12 @@ public class PickupRotator : MonoBehaviour, IMyIntract
                     player.maxSpeed += 10;
                     player.speed = player.maxSpeed;
                     timer = 2;
-                    item = "speedBoost";
+                    item = "Speed Boost";
                     isStarted = true;
                     //SetTimerTime(2, "speedBoost");
                     break;
-                case 2: 
+                case 2:
+                    item = "Ice Cream";
                     Vector3 spawnPosition = objectGame.transform.position - (objectGame.transform.forward * distanceBehind);
                     Instantiate(cube, spawnPosition, objectGame.transform.rotation);
                     Racers = null;
@@ -159,6 +160,7 @@ public class PickupRotator : MonoBehaviour, IMyIntract
 
                     break;
                 case 4:
+                    item = "Teleport";
                     ServiceHub.Instance.CarProgress.CheckPositon(objectGame);
                     Racers = null;
                     player = null;
@@ -183,7 +185,7 @@ public class PickupRotator : MonoBehaviour, IMyIntract
     }
     void CheckItem()
     {
-        if(item == "speedBoost")
+        if(item == "Speed Boost")
         {
             Debug.Log("stop speed");
             if(player != null) player.maxSpeed = 10;
